@@ -48,9 +48,15 @@ The dataset contains customer information with the following features:
 
 ### 4. Model Building
 
-The following model is implemented:
+The following models are trained and compared:
 
 - Logistic Regression
+- Support Vector Machine (SVM)
+- Decision Tree
+- Random Forest
+- AdaBoost
+- Gradient Boosting
+- XGBoost (selected)
 
 Model training includes:
 
@@ -66,21 +72,24 @@ Model performance is evaluated using:
 - Precision
 - Recall
 - F1-score
+- ROC-AUC
 - Confusion Matrix
 
 ---
 
 ## Results
 
-After experimenting with multiple linear and ensemble models, **Logistic Regression** achieved the most stable performance.
+Models were compared using 5-fold cross-validation on the training data, and **XGBoost** was selected. Results on the 2,000 customers in the test set:
 
-Final evaluation results:
+| Model | Accuracy | Precision (Churn) | Recall (Churn) | F1-score (Churn) | ROC-AUC |
+|---|---|---|---|---|---|
+| Logistic Regression | 78.2% | 46.2% | 71.5% | 0.561 | 0.839 |
+| XGBoost (threshold 0.50) | 85.4% | 64.8% | 54.9% | 0.594 | 0.853 |
+| **XGBoost (threshold 0.30)** | **80.1%** | **49.3%** | **72.8%** | **0.588** | **0.853** |
 
-- **Accuracy:** 81%
-- **Recall (Churn Class):** 75%
-- **F1-score:** Approximately 60%
+With the lower threshold, the model catches 284 of the 390 customers who left. About half of the customers it flags would have stayed anyway, so the threshold should be set by weighing the cost of a retention offer against the cost of losing a customer.
 
-These results indicate that the model is effective at identifying customers likely to churn, with a good balance between false positives and false negatives.
+The strongest predictors are number of products and age, followed by balance, geography, and active membership.
 
 ---
 
@@ -89,5 +98,5 @@ These results indicate that the model is effective at identifying customers like
 - Python
 - Pandas and NumPy
 - Matplotlib and Seaborn
-- Scikit-learn
+- Scikit-learn, imbalanced-learn, and XGBoost
 - Jupyter Notebook
